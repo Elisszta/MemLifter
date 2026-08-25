@@ -1,0 +1,191 @@
+# Phase -1/L0: one headless Agent, native tools, no auxiliary model calls.
+
+- id: agent-default-model
+  config:
+    provider: memlifter-gateway
+    model: !!js process.env.MEMLIFTER_MODEL_ID
+
+- id: session-title-llm
+  disabled: true
+
+- id: llm-retry
+  disabled: true
+
+- id: llm-deepseek
+  disabled: true
+
+- id: session-persistence-jsonl
+  config:
+    root: /logs/agent/dsh-sessions
+    packChunks: false
+    compression: none
+    writeBatchMaxDelayMs: 1
+
+- id: session-query-sqlite
+  disabled: true
+
+- id: session-telemetry-otel
+  disabled: true
+
+- id: sandbox-policy
+  config:
+    mode: danger-full-access
+    workspaceRoot: /app
+
+- id: approval
+  config:
+    policy: never
+
+- id: tools
+  config:
+    mode: native
+
+- id: system-prompt
+  config:
+    persona: >-
+      You are a coding agent working in /app. Follow the task instruction, inspect repository evidence, make the smallest correct change, run relevant checks, and preserve truthful failures.
+
+- id: tool-bash
+  disabled: true
+
+- id: tool-pwsh
+  disabled: true
+
+- id: tool-jobs
+  disabled: true
+
+- id: tool-fs
+  disabled: true
+
+- id: tool-fs-search
+  disabled: true
+
+- id: tool-skill
+  disabled: true
+
+- id: skill
+  disabled: true
+
+- id: skill-filesystem
+  disabled: true
+
+- id: agent-instructions
+  disabled: true
+
+- id: commands
+  disabled: true
+
+- id: command-feedback
+  disabled: true
+
+- id: goal
+  disabled: true
+
+- id: goal-round-driver
+  disabled: true
+
+- id: command-goal
+  disabled: true
+
+- id: plan-mode
+  disabled: true
+
+- id: compaction-basic
+  disabled: true
+
+- id: command-compact
+  disabled: true
+
+- id: subagent
+  disabled: true
+
+- id: subagent-spawn-in-process
+  disabled: true
+
+- id: subagent-fork-in-process
+  disabled: true
+
+- id: tool-subagent-control
+  disabled: true
+
+- id: tool-subagent-list-agents
+  disabled: true
+
+- id: tool-subagent
+  disabled: true
+
+- id: tool-subagent-fork
+  disabled: true
+
+- id: tool-subagent-report
+  disabled: true
+
+- id: workflow-worker-thread
+  disabled: true
+
+- id: tool-workflow
+  disabled: true
+
+- id: tool-result-pruner
+  disabled: true
+
+- id: tool-todo
+  disabled: true
+
+- id: tool-goal
+  disabled: true
+
+- id: tool-ralph
+  disabled: true
+
+- id: repeat-tool-reminder
+  disabled: true
+
+- id: web
+  disabled: true
+
+- id: web-search-deepseek
+  disabled: true
+
+- id: tool-web
+  disabled: true
+
+- id: code-runtime
+  disabled: true
+
+- id: headless-runner
+  inject: [headlessStartup, memlifterExposure]
+  config:
+    task: !!js ctx.headlessStartup.task
+
+- insert:
+    - id: memlifter-exposure
+      name: '@memlifter/dsh-exposure'
+      config:
+        decisionArtifactPath: !!js process.env.MEMLIFTER_DECISION_ARTIFACT_PATH
+        sidecarFd: 3
+        totalTokenBudget: 65536
+        modelOutputCap: !!js Number(process.env.MEMLIFTER_MODEL_MAX_OUTPUT_TOKENS)
+
+    - id: persistent-shell
+      name: cordis:group
+      group: true
+      isolate:
+        terminals: true
+      config:
+        - id: pty
+          name: '@deepseek-ai/dsh-terminal'
+
+        - id: terminal-bash
+          name: '@deepseek-ai/dsh-terminal-bash'
+          config:
+            timeoutMs: 300000
+
+        - id: persistent-bash
+          name: '@deepseek-ai/dsh-tool-bash-persistent'
+          config:
+            timeoutMs: 300000
+            description: |-
+              Run commands in a persistent Bash shell rooted at /app.
+              The task container has no general internet access.
+              State persists across tool calls; keep output bounded and use repository-local dependencies.

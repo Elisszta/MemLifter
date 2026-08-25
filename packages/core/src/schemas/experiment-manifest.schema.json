@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://memlifter.local/schemas/experiment-manifest.v0.1.json",
+  "title": "ExperimentManifest v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "experiment_id", "generated_at", "assignment_mode", "pins",
+    "gateway", "budgets", "renderer", "profile", "tasks", "logical_units", "fixtures", "fixture_set_hash", "runtime_bundle",
+    "run_configuration", "manifest_hash"
+  ],
+  "properties": {
+    "schema_version": { "const": "memlifter.experiment-manifest.v0.1" },
+    "experiment_id": { "type": "string", "minLength": 1 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "assignment_mode": { "const": "fixed_fixture" },
+    "pins": {
+      "type": "object", "additionalProperties": false,
+      "required": ["dsh", "pier", "deep_swe", "node", "pnpm", "python"],
+      "properties": {
+        "dsh": { "$ref": "#/$defs/sourcePin" },
+        "pier": { "$ref": "#/$defs/sourcePin" },
+        "deep_swe": { "$ref": "#/$defs/sourcePin" },
+        "node": { "const": "22.21.1" },
+        "pnpm": { "const": "11.7.0" },
+        "python": { "const": "3.12.3" }
+      }
+    },
+    "gateway": {
+      "type": "object", "additionalProperties": false,
+      "required": ["dialect", "max_tokens_field", "supports_developer", "supports_reasoning", "temperature", "upstream_hostname", "model_id", "context_window", "max_output_tokens"],
+      "properties": {
+        "dialect": { "const": "openai-completions" },
+        "max_tokens_field": { "const": "max_tokens" },
+        "supports_developer": { "const": false },
+        "supports_reasoning": { "const": false },
+        "temperature": { "const": 0 },
+        "upstream_hostname": { "type": "string", "minLength": 1 },
+        "model_id": { "type": "string", "minLength": 1 },
+        "context_window": { "type": "integer", "minimum": 1 },
+        "max_output_tokens": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "budgets": {
+      "type": "object", "additionalProperties": false,
+      "required": ["total_model_tokens", "wall_clock_seconds", "termination_grace_seconds", "memory_slot_tokens", "tokenizer"],
+      "properties": {
+        "total_model_tokens": { "const": 65536 },
+        "wall_clock_seconds": { "const": 5400 },
+        "termination_grace_seconds": { "const": 15 },
+        "memory_slot_tokens": { "const": 256 },
+        "tokenizer": { "const": "cl100k_base" }
+      }
+    },
+    "renderer": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "const": "memlifter-advisory-card" },
+        "version": { "const": "0.1.0" }
+      }
+    },
+    "profile": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "working_directory", "uid", "tools", "disabled_capabilities", "sandbox_mode", "approval_policy"],
+      "properties": {
+        "name": { "const": "memlifter-l0" },
+        "working_directory": { "const": "/app" },
+        "uid": { "const": 10001 },
+        "tools": { "const": ["bash", "str_replace_editor"] },
+        "disabled_capabilities": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "sandbox_mode": { "const": "danger-full-access" },
+        "approval_policy": { "const": "never" }
+      }
+    },
+    "tasks": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": { "$ref": "#/$defs/task" }
+    },
+    "logical_units": {
+      "type": "array", "minItems": 4, "maxItems": 4,
+      "items": { "$ref": "#/$defs/logicalUnit" }
+    },
+    "fixtures": {
+      "type": "array", "minItems": 4, "maxItems": 4,
+      "items": { "$ref": "#/$defs/fixture" }
+    },
+    "fixture_set_hash": { "$ref": "#/$defs/sha256" },
+    "runtime_bundle": {
+      "type": "object", "additionalProperties": false,
+      "required": ["uri", "content_sha256", "bytes", "input_hash"],
+      "properties": {
+        "uri": { "const": "artifact://runtime/memlifter-runtime-v0.1.tar.gz" },
+        "content_sha256": { "$ref": "#/$defs/sha256" },
+        "bytes": { "type": "integer", "minimum": 1 },
+        "input_hash": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "pier_adapter": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "version", "content_sha256"],
+      "properties": {
+        "name": { "const": "memlifter-pier" },
+        "version": { "const": "0.1.0" },
+        "content_sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "run_configuration": {
+      "type": "object", "additionalProperties": false,
+      "required": ["serial", "slot", "automatic_model_retries", "runtime_registry_downloads", "artifact_root"],
+      "properties": {
+        "serial": { "const": true },
+        "slot": { "const": "first_pre_step_after_completed_tool_step" },
+        "automatic_model_retries": { "const": false },
+        "runtime_registry_downloads": { "const": false },
+        "artifact_root": { "const": "artifact://runs" }
+      }
+    },
+    "manifest_hash": { "$ref": "#/$defs/sha256" }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "sourcePin": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "version", "source_sha"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "source_sha": { "$ref": "#/$defs/gitSha" }
+      }
+    },
+    "task": {
+      "type": "object", "additionalProperties": false,
+      "required": ["task_id", "repository", "base_commit", "image_ref", "image_digest"],
+      "properties": {
+        "task_id": { "type": "string", "minLength": 1 },
+        "repository": { "type": "string", "minLength": 1 },
+        "base_commit": { "$ref": "#/$defs/gitSha" },
+        "image_ref": { "type": "string", "minLength": 1 },
+        "image_digest": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" }
+      }
+    },
+    "gitSha": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+    "logicalUnit": {
+      "type": "object", "additionalProperties": false,
+      "required": ["logical_unit_id", "task_id", "arm"],
+      "properties": {
+        "logical_unit_id": { "type": "string", "minLength": 1 },
+        "task_id": { "type": "string", "minLength": 1 },
+        "arm": { "enum": ["control", "treatment"] }
+      }
+    },
+    "fixture": {
+      "type": "object", "additionalProperties": false,
+      "required": ["task_id", "arm", "uri", "content_sha256", "token_count"],
+      "properties": {
+        "task_id": { "type": "string", "minLength": 1 },
+        "arm": { "enum": ["control", "treatment"] },
+        "uri": { "type": "string", "pattern": "^artifact://fixtures/" },
+        "content_sha256": { "$ref": "#/$defs/sha256" },
+        "token_count": { "const": 256 }
+      }
+    }
+  }
+}

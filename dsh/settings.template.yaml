@@ -1,0 +1,17 @@
+llm-pi-ai:
+  providers:
+    memlifter-gateway:
+      displayName: MemLifter trusted relay
+      apiKeyEnv: MEMLIFTER_RELAY_API_KEY
+      api: openai-completions
+      baseURL: http://127.0.0.1:43127/v1
+      compat:
+        supportsDeveloperRole: false
+        maxTokensField: max_tokens
+      models:
+        - id: __MODEL_ID__
+          name: __MODEL_ID__
+          contextWindow: __CONTEXT_WINDOW__
+          maxTokens: __MAX_OUTPUT_TOKENS__
+          input: [text]
+

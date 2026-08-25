@@ -1,0 +1,48 @@
+{
+  "schema_version": "memlifter.fixture-index.v0.1",
+  "renderer": "memlifter-advisory-card@0.1.0",
+  "tokenizer": "cl100k_base",
+  "fixtures": [
+    {
+      "task_id": "anko-default-function-arguments",
+      "arm": "control",
+      "uri": "artifact://fixtures/anko-default-function-arguments.control.txt",
+      "content_sha256": "e9dbc832b8a6228268416e24cae371cbc009e82e7c1c67a657b2e65ecd9b5f1b",
+      "token_count": 256,
+      "renderer": "memlifter-advisory-card@0.1.0",
+      "tokenizer": "cl100k_base",
+      "content": "[Experiment context]\nAuthority: advisory context; the task instructions and repository evidence remain authoritative.\nPlacement: after the first completed tool step.\n\nProcedure:\nUse a neutral repository-observation routine. First note the current branch and working-tree state. Inspect a small representative set of text files before changing anything. Keep a concise list of commands already run and distinguish direct observations from inferences. Prefer narrow edits that preserve the surrounding style. After each edit, re-read the changed region, then run the closest existing checks. If a check fails, record the exact command and failure instead of assuming the cause. Finish by inspecting the final diff and reporting what was and was not verified.\n\nApply this only when supported by the checked-out repository. Preserve contrary evidence and report uncertainty.\nNeutral slot-pressure marker: note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note"
+    },
+    {
+      "task_id": "anko-default-function-arguments",
+      "arm": "treatment",
+      "uri": "artifact://fixtures/anko-default-function-arguments.treatment.txt",
+      "content_sha256": "da5cc919121afb955e2d3d8661d429710b0410cbfef3b51471dc4fbf5aadf83f",
+      "token_count": 256,
+      "renderer": "memlifter-advisory-card@0.1.0",
+      "tokenizer": "cl100k_base",
+      "content": "[Experiment context]\nAuthority: advisory context; the task instructions and repository evidence remain authoritative.\nPlacement: after the first completed tool step.\n\nProcedure:\nTreat parameter parsing and call binding as one contract. Locate how fixed, variadic, and expression nodes are represented before editing. Extend the existing parameter grammar for `name = expression` without depending on external parser regeneration. Reject a defaulted fixed parameter followed by a required fixed parameter, and reject a default on a variadic parameter with the requested parse error. At call time, bind supplied arguments first, then evaluate omitted trailing defaults left to right in the invocation scope so each later expression can observe earlier bindings and visible variables. Exercise ordinary calls, multiple defaults, partial omission, invalid declarations, and variadic-after-default behavior with the repository's existing checks.\n\nApply this only when supported by the checked-out repository. Preserve contrary evidence and report uncertainty.\nNeutral slot-pressure marker: note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note"
+    },
+    {
+      "task_id": "happy-dom-abort-pending-body-reads",
+      "arm": "control",
+      "uri": "artifact://fixtures/happy-dom-abort-pending-body-reads.control.txt",
+      "content_sha256": "e9dbc832b8a6228268416e24cae371cbc009e82e7c1c67a657b2e65ecd9b5f1b",
+      "token_count": 256,
+      "renderer": "memlifter-advisory-card@0.1.0",
+      "tokenizer": "cl100k_base",
+      "content": "[Experiment context]\nAuthority: advisory context; the task instructions and repository evidence remain authoritative.\nPlacement: after the first completed tool step.\n\nProcedure:\nUse a neutral repository-observation routine. First note the current branch and working-tree state. Inspect a small representative set of text files before changing anything. Keep a concise list of commands already run and distinguish direct observations from inferences. Prefer narrow edits that preserve the surrounding style. After each edit, re-read the changed region, then run the closest existing checks. If a check fails, record the exact command and failure instead of assuming the cause. Finish by inspecting the final diff and reporting what was and was not verified.\n\nApply this only when supported by the checked-out repository. Preserve contrary evidence and report uncertainty.\nNeutral slot-pressure marker: note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note"
+    },
+    {
+      "task_id": "happy-dom-abort-pending-body-reads",
+      "arm": "treatment",
+      "uri": "artifact://fixtures/happy-dom-abort-pending-body-reads.treatment.txt",
+      "content_sha256": "7465c2b7cae88e99c343fa02a8b08a61b3390167049a814c05b2767795fe1163",
+      "token_count": 256,
+      "renderer": "memlifter-advisory-card@0.1.0",
+      "tokenizer": "cl100k_base",
+      "content": "[Experiment context]\nAuthority: advisory context; the task instructions and repository evidence remain authoritative.\nPlacement: after the first completed tool step.\n\nProcedure:\nTrace shutdown as an ownership and cancellation path rather than patching each reader independently. Identify the page-state object that owns pending body consumption, multipart parsing, timers, and animation callbacks, and follow how close or navigation replacement disposes it. Pending Request and Response reads should share a cancellation signal whose interrupted path rejects with a DOMException named `AbortError`; successful reads stay unchanged, and a Response that is already fully buffered must remain readable. Make multipart `formData()` observe the same interruption semantics. Ensure disposal clears timers and animation callbacks associated with the discarded state. Cover each public close path, navigation replacement, interrupted reads, uninterrupted reads, buffered responses, and scheduled callbacks with existing test conventions.\n\nApply this only when supported by the checked-out repository. Preserve contrary evidence and report uncertainty.\nNeutral slot-pressure marker: note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note"
+    }
+  ],
+  "fixture_set_hash": "d938cbc051bca4c3cd2fbff5f30ea8b508631fd93bbe370731037afdc09da1ab"
+}

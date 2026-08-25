@@ -1,0 +1,64 @@
+{
+  "experiment_id": "memlifter-phase-minus-1-l0-v0.1",
+  "source_repositories": {
+    "dsh": "https://github.com/deepseek-ai/deepseek-harness.git",
+    "pier": "https://github.com/datacurve-ai/pier.git",
+    "deep_swe": "https://github.com/datacurve-ai/deep-swe.git"
+  },
+  "pins": {
+    "dsh": {
+      "name": "@deepseek-ai/dsh",
+      "version": "0.1.1-rc.2",
+      "source_sha": "b150a551b8d465e31e418e1b2eaf5e79bbb7d28e"
+    },
+    "pier": {
+      "name": "datacurve-pier",
+      "version": "0.3.1",
+      "source_sha": "949ec4f6004fa74f4a5b0d05c4f3c1a98e8a4a9e"
+    },
+    "deep_swe": {
+      "name": "deep-swe",
+      "version": "git",
+      "source_sha": "435ee89ec2f2e2289f33b0da4f992f0b7b7266b9"
+    },
+    "node": "22.21.1",
+    "pnpm": "11.7.0",
+    "python": "3.12.3"
+  },
+  "tasks": [
+    {
+      "task_id": "anko-default-function-arguments",
+      "repository": "https://github.com/mattn/anko",
+      "base_commit": "9d2d84bb1564e9513287998c56ccf16c01c19008",
+      "image_ref": "public.ecr.aws/d3j8x8q7/swe-bench-202605:kh7fj3hc92zehtc8azrm32xzb182w9dr-v1.1"
+    },
+    {
+      "task_id": "happy-dom-abort-pending-body-reads",
+      "repository": "https://github.com/capricorn86/happy-dom",
+      "base_commit": "82a0888cb2c87a6123e05424b528f8e8c9b3e426",
+      "image_ref": "public.ecr.aws/d3j8x8q7/swe-bench-202605:kh7c2re7cvbseq7xz6samd1xr182y1dc-v1.1"
+    }
+  ],
+  "logical_units": [
+    {
+      "logical_unit_id": "anko-default-function-arguments--control",
+      "task_id": "anko-default-function-arguments",
+      "arm": "control"
+    },
+    {
+      "logical_unit_id": "anko-default-function-arguments--treatment",
+      "task_id": "anko-default-function-arguments",
+      "arm": "treatment"
+    },
+    {
+      "logical_unit_id": "happy-dom-abort-pending-body-reads--control",
+      "task_id": "happy-dom-abort-pending-body-reads",
+      "arm": "control"
+    },
+    {
+      "logical_unit_id": "happy-dom-abort-pending-body-reads--treatment",
+      "task_id": "happy-dom-abort-pending-body-reads",
+      "arm": "treatment"
+    }
+  ]
+}

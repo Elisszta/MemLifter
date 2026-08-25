@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.venv/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+runs/
+.env
+.pnpm-store/
+.cache/

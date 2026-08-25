@@ -1,0 +1,15 @@
+{
+  "name": "@memlifter/relay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "memlifter-relay": "dist/cli.js"
+  },
+  "dependencies": {
+    "@memlifter/core": "workspace:*",
+    "undici": "7.16.0"
+  }
+}

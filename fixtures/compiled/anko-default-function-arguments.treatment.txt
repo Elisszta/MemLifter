@@ -1,0 +1,9 @@
+[Experiment context]
+Authority: advisory context; the task instructions and repository evidence remain authoritative.
+Placement: after the first completed tool step.
+
+Procedure:
+Treat parameter parsing and call binding as one contract. Locate how fixed, variadic, and expression nodes are represented before editing. Extend the existing parameter grammar for `name = expression` without depending on external parser regeneration. Reject a defaulted fixed parameter followed by a required fixed parameter, and reject a default on a variadic parameter with the requested parse error. At call time, bind supplied arguments first, then evaluate omitted trailing defaults left to right in the invocation scope so each later expression can observe earlier bindings and visible variables. Exercise ordinary calls, multiple defaults, partial omission, invalid declarations, and variadic-after-default behavior with the repository's existing checks.
+
+Apply this only when supported by the checked-out repository. Preserve contrary evidence and report uncertainty.
+Neutral slot-pressure marker: note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://memlifter.local/schemas/exposure-receipt.v0.1.json",
+  "title": "ExposureReceipt v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "decision_id", "arm", "delivered", "delivery", "authority", "slot", "token_count", "content_sha256"],
+  "properties": {
+    "schema_version": { "const": "memlifter.exposure-receipt.v0.1" },
+    "run_id": { "type": "string", "minLength": 1 },
+    "decision_id": { "type": "string", "minLength": 1 },
+    "arm": { "enum": ["control", "treatment"] },
+    "delivered": { "type": "boolean" },
+    "reason": { "enum": ["slot_not_reached"] },
+    "delivery": { "const": "message_batch_tail" },
+    "authority": { "const": "experiment_context/advisory" },
+    "slot": { "const": "first_pre_step_after_completed_tool_step" },
+    "token_count": { "const": 256 },
+    "content_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "session_id": { "type": "string", "minLength": 1 },
+    "dsh_seq": { "type": "integer", "minimum": 0 },
+    "message_id": { "type": "string", "minLength": 1 },
+    "request_ref": { "$ref": "#/$defs/requestRef" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "delivered": { "const": true } }, "required": ["delivered"] },
+      "then": { "required": ["session_id", "dsh_seq", "message_id", "request_ref"], "not": { "required": ["reason"] } },
+      "else": { "required": ["reason"], "not": { "anyOf": [{ "required": ["session_id"] }, { "required": ["dsh_seq"] }, { "required": ["message_id"] }, { "required": ["request_ref"] }] } }
+    }
+  ],
+  "$defs": {
+    "requestRef": {
+      "type": "object", "additionalProperties": false,
+      "required": ["session_id", "turn", "step", "attempt"],
+      "properties": {
+        "session_id": { "type": "string", "minLength": 1 },
+        "turn": { "type": "integer", "minimum": 1 },
+        "step": { "type": "integer", "minimum": 0 },
+        "attempt": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}
+

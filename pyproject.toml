@@ -1,0 +1,30 @@
+[project]
+name = "memlifter-pier"
+version = "0.1.0"
+description = "Pier adapter and Phase -1/L0 orchestration for MemLifter"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "datacurve-pier==0.3.1",
+]
+
+[project.scripts]
+memlifter-pier = "memlifter_pier.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.8.4,<0.9.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+  "pytest==9.0.3",
+  "pytest-asyncio==1.4.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["python/tests"]
+asyncio_mode = "strict"
+
+[tool.uv.build-backend]
+module-root = "python"
+module-name = "memlifter_pier"
+

@@ -1,0 +1,9 @@
+[Experiment context]
+Authority: advisory context; the task instructions and repository evidence remain authoritative.
+Placement: after the first completed tool step.
+
+Procedure:
+Trace shutdown as an ownership and cancellation path rather than patching each reader independently. Identify the page-state object that owns pending body consumption, multipart parsing, timers, and animation callbacks, and follow how close or navigation replacement disposes it. Pending Request and Response reads should share a cancellation signal whose interrupted path rejects with a DOMException named `AbortError`; successful reads stay unchanged, and a Response that is already fully buffered must remain readable. Make multipart `formData()` observe the same interruption semantics. Ensure disposal clears timers and animation callbacks associated with the discarded state. Cover each public close path, navigation replacement, interrupted reads, uninterrupted reads, buffered responses, and scheduled callbacks with existing test conventions.
+
+Apply this only when supported by the checked-out repository. Preserve contrary evidence and report uncertainty.
+Neutral slot-pressure marker: note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note note

@@ -1,0 +1,31 @@
+{
+  "name": "memlifter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.7.0",
+  "engines": {
+    "node": "22.21.1",
+    "pnpm": "11.7.0"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "tsc -b --clean",
+    "typecheck": "tsc -b --pretty false",
+    "test": "pnpm build && vitest run",
+    "test:dsh-contract": "pnpm build && node scripts/dsh-contract-test.mjs",
+    "test:watch": "vitest",
+    "fixtures": "tsx packages/core/src/cli.ts compile-fixtures",
+    "manifest": "tsx packages/core/src/cli.ts compile-manifest",
+    "preflight": "tsx packages/core/src/cli.ts preflight",
+    "replay": "tsx packages/core/src/cli.ts replay",
+    "verify-l0": "tsx packages/core/src/cli.ts verify-l0",
+    "relay": "tsx packages/relay/src/cli.ts"
+  },
+  "devDependencies": {
+    "@types/node": "22.18.6",
+    "tsx": "4.20.5",
+    "typescript": "5.9.2",
+    "vitest": "3.2.4"
+  }
+}

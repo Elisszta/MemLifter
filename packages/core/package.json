@@ -1,0 +1,22 @@
+{
+  "name": "@memlifter/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "dependencies": {
+    "ajv": "8.17.1",
+    "js-tiktoken": "1.0.21",
+    "json-canonicalize": "2.0.0",
+    "undici": "7.16.0",
+    "yaml": "2.8.1"
+  }
+}

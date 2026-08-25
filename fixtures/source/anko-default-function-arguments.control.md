@@ -1,0 +1,2 @@
+Use a neutral repository-observation routine. First note the current branch and working-tree state. Inspect a small representative set of text files before changing anything. Keep a concise list of commands already run and distinguish direct observations from inferences. Prefer narrow edits that preserve the surrounding style. After each edit, re-read the changed region, then run the closest existing checks. If a check fails, record the exact command and failure instead of assuming the cause. Finish by inspecting the final diff and reporting what was and was not verified.
+
